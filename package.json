@@ -1,0 +1,20 @@
+{
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@azure/identity": "^4.14.1",
+    "@azure/playwright": "^1.1.6",
+    "@cucumber/cucumber": "^13.3.0",
+    "@playwright/test": "^1.66.1",
+    "allure-playwright": "^3.16.0",
+    "typescript": "^7.1.2"
+  },
+  "scripts": {
+    "regression": "npx playwright test",
+    "webTest": "npx playwright test --grep @Web",
+    "APITest": "npx playwright test --grep @API",
+    "SafariNewConfig": "npx playwright test --config=playwright.config1.js --project=Safari",
+    "CucumberRegression": "npx cucumber-js features/Ecommerce.feature --tags '@Regression' --retry 1 --format html:cucumber-report.html"
+  }
+}
