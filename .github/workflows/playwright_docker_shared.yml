@@ -31,9 +31,9 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run Playwright tests
-        run: npx playwright test --config=playwright.config.ts --workers=5  --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
-             --reporter=blob
-             
+        run: |
+          npx playwright test --config=playwright.config.ts --workers=5 --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }} --reporter=blob
+
       - name: Upload blob report to GitHub Actions Artifacts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v5
